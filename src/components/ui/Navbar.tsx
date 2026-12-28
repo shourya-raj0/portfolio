@@ -69,8 +69,8 @@ export function Navbar() {
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, "home")}
-          className="group flex items-center gap-3 font-heading text-sm font-medium tracking-[0.28em] text-[#F5F5F5] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#E52B3A]"
-          aria-label={`${PROFILE.brand} — Back to top`}
+          className="group flex items-center gap-3 font-heading text-xs font-medium tracking-[0.24em] text-[#F5F5F5] sm:text-sm sm:tracking-[0.26em] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#E52B3A]"
+          aria-label={`${PROFILE.name} — Back to top`}
         >
           <svg
             width="18"
@@ -87,7 +87,7 @@ export function Navbar() {
             />
             <circle cx="12" cy="12" r="2" fill="currentColor" />
           </svg>
-          <span>{PROFILE.brand}</span>
+          <span>{PROFILE.name}</span>
         </a>
 
         {/* Desktop Nav */}

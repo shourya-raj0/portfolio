@@ -99,14 +99,7 @@ export function Hero() {
             className="relative z-10 mx-auto my-auto flex w-full max-w-7xl flex-col"
           >
             <div className="max-w-2xl">
-              {/* Name & Discipline Tags */}
-              <div className="hero-reveal mb-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-                <span className="h-px w-8 bg-[#E52B3A]" aria-hidden="true" />
-                <span className="font-mono text-xs font-medium tracking-[0.26em] text-[#F5F5F5]">
-                  {PROFILE.name}
-                </span>
-              </div>
-
+              {/* Discipline Tags */}
               <div className="hero-reveal mb-7 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[10px] tracking-[0.22em] text-[#999999] sm:text-[11px]">
                 {PROFILE.roleTags.map((tag, idx) => (
                   <span key={tag} className="inline-flex items-center gap-3">

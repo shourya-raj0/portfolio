@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shourya Rajput — AI Engineer Portfolio
+
+Personal portfolio website for **Shourya Rajput**, showcasing work in **Generative AI**, **Agentic Systems**, **RAG pipelines**, **Computer Vision**, and **Backend Engineering**.
+
+Designed with a minimalist black-and-crimson aesthetic and built around a persistent, scroll-driven procedural **3D blooming lotus floating over real-time dark reflective water**.
+
+---
+
+## Highlights
+
+- **Procedural 3D Lotus Sculpture** — Dense Golden-Angle Fibonacci spiral lotus (`Three.js` + `React Three Fiber`) with custom GLSL velvet, subsurface scattering, analytical crevice AO, infinite-resolution veining, dewdrop highlights, and inward-curving golden-amber stamens.
+- **Real-Time Dark Reflective Water** — Custom GLSL pond shader with multi-octave animated waves, concentric circular ripples around the flower, Fresnel reflections, and a real mirrored reflection beneath the lotus (smoothly fading away as the camera enters the bloom).
+- **Continuous Rotation & Scroll Transition** — Uninterrupted clockwise rotation independent of scrolling, paired with a smooth `GSAP ScrollTrigger` journey from outside the lotus into the content sections.
+- **Interactive Case Studies** — Project cards featuring inline system-flow diagrams and keyboard-accessible case study modals (`Escape` to close).
+- **Performance & Accessibility** — Single-draw-call merged petal geometry, instanced stamens, adaptive mobile GPU quality, non-WebGL fallback visual, reduced-motion support, and accessible contrast.
+
+---
+
+## Featured Projects
+
+| Project | Domain | Core Stack |
+| --- | --- | --- |
+| **AI Career Intelligence Platform** | Generative AI / Agentic Systems | Python, FastAPI, LangGraph, Gemini / OpenRouter, PostgreSQL / SQLite, Tavily, Streamlit |
+| **APPROVEX AI** | RAG / Regulatory Intelligence | Python, FastAPI, RAG, LangGraph, Qdrant, Gemini |
+| **MedGuard** | Computer Vision / Machine Learning | Python, EfficientNet-B0, EasyOCR, SQLite |
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router) · React 19 · TypeScript
+- **Styling:** Tailwind CSS 4 · `Space Grotesk` · `Inter` · `JetBrains Mono`
+- **3D & Motion:** Three.js · React Three Fiber · Drei · GSAP ScrollTrigger · Custom GLSL
+- **Icons:** Lucide React & custom SVG brand icons
+
+---
+
+## Project Structure
+
+```text
+src/
+├── app/                  # App Router layout, global styles, metadata, favicon
+├── components/
+│   ├── scene/            # Lotus geometry, GLSL petal shader, dark water shader, lighting, camera rig
+│   ├── sections/         # Hero, Projects, Engineering, TechStack, About, Experience, Contact
+│   └── ui/               # Navbar, ProjectCard, ProjectModal, ArchitecturePreview, icons
+├── hooks/                # Scroll progress & responsive media hooks
+└── lib/                  # Typed profile, projects, animation helpers, shared scroll state
+public/
+└── resume-shourya-rajput.pdf
+```
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev     # Start development server
+npm run build   # Build production bundle
+npm run start   # Serve production build
+npm run lint    # Run ESLint
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Customization
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Before deploying, replace the placeholder fields in:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/lib/profile.ts` — email address, GitHub/LinkedIn URLs, university details, and timeline entries.
+- `src/lib/projects.ts` — repository URLs and optional live demo links.
+- `public/resume-shourya-rajput.pdf` — replace the template PDF with your final resume.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ready to deploy on [Vercel](https://vercel.com/) or any hosting platform supporting Next.js (`npm run build && npm run start`).

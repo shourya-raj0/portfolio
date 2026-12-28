@@ -8,6 +8,7 @@ import {
   createSculptedPetalGeometry,
   type PetalShapeOptions,
 } from "./lotusGeometry";
+import { WaterSurface } from "./WaterSurface";
 import { lerp, scrollSceneState, smoothstep } from "@/lib/scrollState";
 
 interface LotusProps {
@@ -357,7 +358,8 @@ export function Lotus({ isMobile, reducedMotion }: LotusProps) {
 
       // Tilt gradually from an angled 3/4 sculptural hero profile toward facing the camera
       const targetTiltX = lerp(isMobile ? 0.56 : 0.42, 1.12, entry);
-      const targetTiltZ = lerp(-0.08, 0, entry) + scrollSceneState.pointerX * 0.03 * (1 - entry);
+      const targetTiltZ =
+        lerp(-0.08, 0, entry) + scrollSceneState.pointerX * 0.03 * (1 - entry);
 
       transformGroupRef.current.position.set(targetX, targetY, 0);
       transformGroupRef.current.scale.setScalar(targetScale);
@@ -369,13 +371,16 @@ export function Lotus({ isMobile, reducedMotion }: LotusProps) {
     const pivots = petalPivotsRef.current;
     for (let i = 0; i < pivots.length; i++) {
       const node = pivots[i];
-      const breathe = reducedMotion ? 0 : Math.sin(elapsed * 0.7 + i * 0.25) * 0.015;
+      const breathe = reducedMotion
+        ? 0
+        : Math.sin(elapsed * 0.7 + i * 0.25) * 0.015;
       node.pivot.rotation.x = node.baseTilt + node.bloomExpand * entry + breathe;
     }
 
     // 5. Smooth opacity shift so lotus stays unmistakably visible behind content
     //    without hurting foreground text contrast.
-    const midSectionDip = smoothstep(0.28, 0.52, page) * (1 - smoothstep(0.78, 0.96, page));
+    const midSectionDip =
+      smoothstep(0.28, 0.52, page) * (1 - smoothstep(0.78, 0.96, page));
     const targetOpacity =
       lerp(1.0, 0.34, smoothstep(0.28, 0.98, smoothedEntryRef.current)) -
       midSectionDip * 0.09;
@@ -513,10 +518,7 @@ export function Lotus({ isMobile, reducedMotion }: LotusProps) {
           <mesh material={materials.haloCrimson}>
             <torusGeometry args={[2.1, 0.008, 8, 64, Math.PI * 0.65]} />
           </mesh>
-          <mesh
-            material={materials.haloCrimson}
-            rotation={[0, 0, Math.PI]}
-          >
+          <mesh material={materials.haloCrimson} rotation={[0, 0, Math.PI]}>
             <torusGeometry args={[2.1, 0.008, 8, 64, Math.PI * 0.45]} />
           </mesh>
           <mesh material={materials.haloSteel}>
@@ -524,6 +526,13 @@ export function Lotus({ isMobile, reducedMotion }: LotusProps) {
           </mesh>
         </group>
       </group>
+
+      {/* Dark reflective water resting beneath the previous metallic lotus */}
+      <WaterSurface
+        isMobile={isMobile}
+        reducedMotion={reducedMotion}
+        waterY={-0.6}
+      />
     </group>
   );
 }
